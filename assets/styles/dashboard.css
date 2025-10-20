@@ -1,0 +1,59 @@
+/* Dashboard layout overrides: make sidebar fixed and ensure main-content
+   does not overlap it. This file complements assets/styles/app.css.
+*/
+
+/* Ensure the root container fills the viewport */
+.dashboard-container {
+	position: relative;
+	min-height: 100vh;
+}
+
+/* Fix the sidebar to the left so it never gets covered by content */
+.sidebar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	width: 240px; /* must match the width in assets/styles/app.css */
+	z-index: 50;
+	overflow-y: auto;
+}
+
+/* Main content sits to the right of the fixed sidebar. Set top:0 so
+   it's aligned to the top of the viewport and its width is the remaining
+   viewport width. */
+.main-content {
+	position: relative;
+	top: 0;
+	margin-left: 260px; /* creates allowance for the fixed sidebar */
+	width: calc(100% - 260px);
+	box-sizing: border-box;
+	/* keep existing padding but ensure it doesn't push into sidebar */
+	padding: 40px;
+}
+
+/* If you display the included partial which itself contains a <main>,
+   ensure styles apply to that too */
+main#main-content.main-content {
+	position: relative;
+}
+
+/* Topbar should span only the main area */
+.topbar {
+	margin-right: 0;
+}
+
+/* Responsive: on small screens make the sidebar behave like a normal block */
+@media (max-width: 768px) {
+	.sidebar {
+		position: relative;
+		width: 100%;
+		height: auto;
+	}
+	.main-content {
+		margin-left: 0;
+		width: 100%;
+		padding: 20px;
+	}
+}
+

@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<!-- Include Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+    <img class="sidebar-logo" src="{{ asset('logo/primary.png') }}" alt="Logo" width="120px" height="120px">
+        <nav>
+            <ul>
+                <li><a href="/dashboard/home" data-ajax="true" data-route="/dashboard/home" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="/product" data-ajax="true" data-route="/product"><i class="fa-solid fa-chart-pie"></i> Product</a></li>
+                <li><a href="/customer" data-ajax="true" data-route="/customer"><i class="fa-solid fa-users"></i> Customers</a></li>
+                <li><a href="/stock" data-ajax="true" data-route="/stock"><i class="fa-solid fa-boxes-stacked"></i> Stock</a></li>
+                <li><a href="/order" data-ajax="true" data-route="/order"><i class="fa-solid fa-box"></i> Orders</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    {# The included partial `dashboard/home.html.twig` already contains the
+       main element with id="main-content". Including it here avoids nesting
+       two <main> elements which previously caused layout overlap with the
+       sidebar. #}
+    {% include 'dashboard/home.html.twig' %}
+</div>
+<script>
+// Client-side navigation: when sidebar links with data-ajax are clicked,
+// fetch the target URL and replace the #main-content innerHTML.
+(function(){
+    const main = document.getElementById('main-content');
+
+    async function loadUrl(url, addToHistory = true) {
+        try {
+            const res = await fetch(url, {headers: {'X-Requested-With': 'XMLHttpRequest'}});
+            if (!res.ok) throw new Error('Network response was not ok');
+            const text = await res.text();
+
+            // Simple heuristic: extract the <main class="main-content">...<\/main> from the response
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(text, 'text/html');
+            const incoming = doc.getElementById('main-content') || doc.querySelector('main');
+            if (incoming) {
+                main.innerHTML = incoming.innerHTML;
+                if (addToHistory) history.pushState({url: url}, '', url);
+            } else {
+                // fallback: replace whole body
+                console.warn('Could not find #main-content in fetched document, replacing innerHTML with full body');
+                main.innerHTML = doc.body.innerHTML;
+                if (addToHistory) history.pushState({url: url}, '', url);
+            }
+        } catch (err) {
+            console.error('Failed to load', url, err);
+            // show a minimal error message
+            main.innerHTML = '<h2>Could not load content</h2><p>Please try again later.</p>';
+        }
+    }
+
+    // Attach click handlers to links with data-ajax
+    document.addEventListener('click', function(e){
+        const a = e.target.closest('a[data-ajax]');
+        if (!a) return;
+        const url = a.getAttribute('href') || a.dataset.route;
+        if (!url) return;
+        e.preventDefault();
+        loadUrl(url, true);
+    });
+
+    // Handle back/forward
+    window.addEventListener('popstate', function(e){
+        const url = (e.state && e.state.url) || location.pathname;
+        loadUrl(url, false);
+    });
+})();
+</script>
+{% endblock %}

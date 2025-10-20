@@ -1,0 +1,52 @@
+{# This partial contains the default main content for the dashboard and is intended
+   to be included into `dashboard/index.html.twig` and also returned for AJAX
+   requests targeting `/dashboard/home` so the client-side loader can replace
+   `#main-content` consistently. #}
+
+<!-- Keep the main element wrapper so fetched templates provide the same container -->
+<main class="main-content" id="main-content">
+    <h1>Welcome, Admin</h1>
+    <p class="subtitle">Your quick overview at a glance</p>
+
+    <section class="bento-grid">
+        <div class="bento-card large">
+            <div class="card-header">
+                <i class="fa-solid fa-chart-column card-icon"></i>
+                <h3>Sales Overview</h3>
+            </div>
+            <p>View your current performance metrics and trends.</p>
+        </div>
+
+        <div class="bento-card medium">
+            <div class="card-header">
+                <i class="fa-solid fa-receipt card-icon"></i>
+                <h3>Recent Orders</h3>
+            </div>
+            <p>See your most recent transactions.</p>
+        </div>
+
+        <div class="bento-card small">
+            <div class="card-header">
+                <i class="fa-solid fa-users card-icon"></i>
+                <h3>Users</h3>
+            </div>
+            <p>1,204 Active</p>
+        </div>
+
+        <div class="bento-card tall">
+            <div class="card-header">
+                <i class="fa-solid fa-bell card-icon"></i>
+                <h3>Notifications</h3>
+            </div>
+            <p>No new messages</p>
+        </div>
+
+        <div class="bento-card wide">
+            <div class="card-header">
+                <i class="fa-solid fa-box-open card-icon"></i>
+                <h3>Inventory Status</h3>
+            </div>
+            <p>Running low on 3 products</p>
+        </div>
+    </section>
+</main>

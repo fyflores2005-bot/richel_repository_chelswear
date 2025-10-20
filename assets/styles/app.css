@@ -1,3 +1,224 @@
+/* ===== General Layout ===== */
 body {
-    background-color: skyblue;
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f6f7fb;
+    color: #333;
 }
+
+/* Headings use Montserrat for a stronger display */
+h1, h2, h3, h4, h5, h6, .card-header h3 {
+    font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+}
+
+/* Root color variables for easy theming */
+:root {
+    --brand-primary: #92278f; /* purple */
+    --brand-dark: #231f20; /* near-black */
+    --accent-blue: #8e07c7; /* keep as helper for some UI accents */
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 260px;
+    background-color: var(--brand-dark);
+    color: white;
+    padding: 30px 20px;
+    display: sticky;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.sidebar-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px auto;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li {
+    margin: 15px 0;
+}
+
+.sidebar nav ul li a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li a.active {
+    background-color: #334155;
+    color: #fff;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.main-content h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* ===== Bento Grid ===== */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-auto-rows: 180px;
+    gap: 20px;
+}
+
+.bento-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Card Header with Icon ===== */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    font-size: 1.4rem;
+    color: var(--accent-blue);
+}
+
+.bento-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1e293b;
+}
+
+/* ===== Card Variants ===== */
+.bento-card.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.bento-card.wide {
+    grid-column: span 2;
+}
+
+.bento-card.tall {
+    grid-row: span 2;
+}
+
+/* ===== Responsiveness ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+    .main-content {
+        padding: 20px;
+    }
+}
+/* --- Topbar Styles --- */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #f3f3f3;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.search-container i {
+    color: #555;
+    margin-right: 8px;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 5px;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-icon {
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+}
+
+.logout-btn {
+    background-color: var(--brand-primary);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.3s;
+}
+
+.logout-btn:hover {
+    filter: brightness(0.9);
+}
+
+/* Import product-specific styles */
+@import './product.css';

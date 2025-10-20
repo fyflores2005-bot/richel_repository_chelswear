@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Customer{% endblock %}
+
+{% block body %}
+<main class="main-content" id="main-content">
+    {% include 'dashboard/topbar.html.twig' %}
+    <h1>Create new Customer</h1>
+
+    {{ include('customer/_form.html.twig') }}
+
+    <a href="{{ path('app_customer_index') }}">back to list</a>
+</main>
+{% endblock %}
