@@ -1,6 +1,4 @@
-/* Dashboard layout overrides: make sidebar fixed and ensure main-content
-   does not overlap it. This file complements assets/styles/app.css.
-*/
+
 
 /* Ensure the root container fills the viewport */
 .dashboard-container {

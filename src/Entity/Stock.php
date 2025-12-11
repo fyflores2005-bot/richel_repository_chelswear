@@ -22,6 +22,9 @@ class Stock
     #[ORM\Column(length: 255)]
     private ?string $size = null;
 
+    #[ORM\ManyToOne(inversedBy: 'Stock')]
+    private ?Product $product_stock = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -59,6 +62,18 @@ class Stock
     public function setSize(string $size): static
     {
         $this->size = $size;
+
+        return $this;
+    }
+
+    public function getProductStock(): ?Product
+    {
+        return $this->product_stock;
+    }
+
+    public function setProductStock(?Product $product_stock): static
+    {
+        $this->product_stock = $product_stock;
 
         return $this;
     }

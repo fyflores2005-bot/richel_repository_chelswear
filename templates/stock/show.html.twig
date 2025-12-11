@@ -3,9 +3,13 @@
 {% block title %}Stock{% endblock %}
 
 {% block body %}
-    <h1>Stock</h1>
+<div class="dashboard-container">
+    {% include 'dashboard/_sidebar.html.twig' %}
+    <main class="main-content" id="main-content">
+        {% include 'dashboard/topbar.html.twig' %}
+        <h1>Stock</h1>
 
-    <table class="table">
+        <table class="table">
         <tbody>
             <tr>
                 <th>Id</th>
@@ -24,11 +28,13 @@
                 <td>{{ stock.size }}</td>
             </tr>
         </tbody>
-    </table>
+        </table>
 
-    <a href="{{ path('app_stock_index') }}">back to list</a>
+        <a href="{{ path('app_stock_index') }}">back to list</a>
 
-    <a href="{{ path('app_stock_edit', {'id': stock.id}) }}">edit</a>
+        <a href="{{ path('app_stock_edit', {'id': stock.id}) }}">edit</a>
 
-    {{ include('stock/_delete_form.html.twig') }}
+        {{ include('stock/_delete_form.html.twig') }}
+    </main>
+</div>
 {% endblock %}

@@ -39,6 +39,12 @@ class Order
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    #[ORM\ManyToOne]
+    private ?Product $Product = null;
+
+    #[ORM\ManyToOne]
+    private ?Customer $Customer = null;
+
     public function getId(): ?int
     {
         return $this->id;

@@ -1,0 +1,13 @@
+{# Reusable sidebar partial used by dashboard and CRUD pages #}
+<aside class="sidebar">
+    <img class="sidebar-logo" src="{{ asset('logo/primary.png') }}" alt="Logo" width="120px" height="120px">
+    <nav>
+        <ul>
+            <li><a href="{{ path('app_dashboard') }}" data-ajax="true" data-route="{{ path('app_dashboard') }}" class="sidebar-link" data-section="dashboard"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="{{ path('app_product_index') }}" data-ajax="true" data-route="{{ path('app_product_index') }}" class="sidebar-link" data-section="product"><i class="fa-solid fa-chart-pie"></i> Product</a></li>
+            <li><a href="{{ path('app_customer_index') }}" data-ajax="true" data-route="{{ path('app_customer_index') }}" class="sidebar-link" data-section="customer"><i class="fa-solid fa-users"></i> Customers</a></li>
+            <li><a href="{{ path('app_stock_index') }}" data-ajax="true" data-route="{{ path('app_stock_index') }}" class="sidebar-link" data-section="stock"><i class="fa-solid fa-boxes-stacked"></i> Stock</a></li>
+            <li><a href="{{ path('app_order_index') }}" data-ajax="true" data-route="{{ path('app_order_index') }}" class="sidebar-link" data-section="order"><i class="fa-solid fa-box"></i> Orders</a></li>
+        </ul>
+    </nav>
+</aside>

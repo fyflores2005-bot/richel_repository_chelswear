@@ -2,45 +2,91 @@
 
 {% block title %}Product index{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap5.min.css"/>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.9/js/responsive.bootstrap5.min.js"></script>
+{% endblock %}
+
 {% block body %}
-<main class="main-content" id="main-content">
-    {% include 'dashboard/topbar.html.twig' %}
-    <h1>Product index</h1>
+<div class="dashboard-container">
+    {% include 'dashboard/_sidebar.html.twig' %}
+    <main class="main-content" id="main-content">
+        {% include 'dashboard/topbar.html.twig' %}
+        <div class="container-fluid px-4">
+        <h1 class="mt-4">Product index</h1>
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                Products List
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <input type="text" id="tableSearch" class="form-control" placeholder="Search products...">
+                </div>
+                <table id="productsTable" class="table table-striped table-bordered dt-responsive nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Material</th>
+                            <th>Size</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.description }}</td>
+                            <td>{{ product.material }}</td>
+                            <td>{{ product.size }}</td>
+                            <td>{{ product.price }}</td>
+                            <td>
+                                <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-info btn-sm">show</a>
+                                <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-warning btn-sm">edit</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7">no records found</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="text-end mb-4">
+            <a href="{{ path('app_product_new') }}" class="btn btn-primary">Create new</a>
+        </div>
+        </div>
+    </main>
+</div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Material</th>
-                <th>Size</th>
-                <th>Price</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for product in products %}
-            <tr>
-                <td>{{ product.id }}</td>
-                <td>{{ product.name }}</td>
-                <td>{{ product.description }}</td>
-                <td>{{ product.material }}</td>
-                <td>{{ product.size }}</td>
-                <td>{{ product.price }}</td>
-                <td>
-                    <a href="{{ path('app_product_show', {'id': product.id}) }}">show</a>
-                    <a href="{{ path('app_product_edit', {'id': product.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="7">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+<script>
+    $(document).ready(function() {
+        var dataTable = $('#productsTable').DataTable({
+            responsive: true,
+            pageLength: 10,
+            dom: 'rt<"bottom"ip><"clear">'
+        });
 
-    <a href="{{ path('app_product_new') }}">Create new</a>
-</main>
+        // Custom search functionality
+        $('#tableSearch').on('keyup', function() {
+            dataTable.search($(this).val()).draw();
+        });
+    });
+</script>
 {% endblock %}

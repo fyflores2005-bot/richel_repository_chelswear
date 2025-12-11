@@ -29,6 +29,9 @@ class Customer
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    #[ORM\ManyToOne(inversedBy: 'cart')]
+    private ?Product $purchase_product = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -90,6 +93,18 @@ class Customer
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getPurchaseProduct(): ?Product
+    {
+        return $this->purchase_product;
+    }
+
+    public function setPurchaseProduct(?Product $purchase_product): static
+    {
+        $this->purchase_product = $purchase_product;
 
         return $this;
     }

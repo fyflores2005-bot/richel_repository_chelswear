@@ -5,7 +5,8 @@
 {% block body %}
 <!-- Include Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+{# Use the asset mapper path for styles in assets/styles/ -> resolved to /css/... by the asset mapper/runtime #}
+<link rel="stylesheet" href="{{ asset('styles/dashboard.css') }}">
 
 <div class="dashboard-container">
     <!-- Sidebar -->
@@ -13,11 +14,11 @@
     <img class="sidebar-logo" src="{{ asset('logo/primary.png') }}" alt="Logo" width="120px" height="120px">
         <nav>
             <ul>
-                <li><a href="/dashboard/home" data-ajax="true" data-route="/dashboard/home" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
-                <li><a href="/product" data-ajax="true" data-route="/product"><i class="fa-solid fa-chart-pie"></i> Product</a></li>
-                <li><a href="/customer" data-ajax="true" data-route="/customer"><i class="fa-solid fa-users"></i> Customers</a></li>
-                <li><a href="/stock" data-ajax="true" data-route="/stock"><i class="fa-solid fa-boxes-stacked"></i> Stock</a></li>
-                <li><a href="/order" data-ajax="true" data-route="/order"><i class="fa-solid fa-box"></i> Orders</a></li>
+                <li><a href="{{ path('app_dashboard') }}" data-ajax="true" data-route="{{ path('app_dashboard') }}" class="sidebar-link" data-section="dashboard"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="{{ path('app_product_index') }}" data-ajax="true" data-route="{{ path('app_product_index') }}" class="sidebar-link" data-section="product"><i class="fa-solid fa-chart-pie"></i> Product</a></li>
+                <li><a href="{{ path('app_customer_index') }}" data-ajax="true" data-route="{{ path('app_customer_index') }}" class="sidebar-link" data-section="customer"><i class="fa-solid fa-users"></i> Customers</a></li>
+                <li><a href="{{ path('app_stock_index') }}" data-ajax="true" data-route="{{ path('app_stock_index') }}" class="sidebar-link" data-section="stock"><i class="fa-solid fa-boxes-stacked"></i> Stock</a></li>
+                <li><a href="{{ path('app_order_index') }}" data-ajax="true" data-route="{{ path('app_order_index') }}" class="sidebar-link" data-section="order"><i class="fa-solid fa-box"></i> Orders</a></li>
             </ul>
         </nav>
     </aside>
@@ -32,8 +33,20 @@
 <script>
 // Client-side navigation: when sidebar links with data-ajax are clicked,
 // fetch the target URL and replace the #main-content innerHTML.
+// Sidebar active section feature
 (function(){
     const main = document.getElementById('main-content');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+    function setActiveSidebar(url) {
+        sidebarLinks.forEach(link => {
+            link.classList.remove('active');
+            // Match by href or route
+            if (link.getAttribute('href') === url || link.dataset.route === url) {
+                link.classList.add('active');
+            }
+        });
+    }
 
     async function loadUrl(url, addToHistory = true) {
         try {
@@ -54,6 +67,7 @@
                 main.innerHTML = doc.body.innerHTML;
                 if (addToHistory) history.pushState({url: url}, '', url);
             }
+            setActiveSidebar(url);
         } catch (err) {
             console.error('Failed to load', url, err);
             // show a minimal error message
@@ -69,13 +83,18 @@
         if (!url) return;
         e.preventDefault();
         loadUrl(url, true);
+        setActiveSidebar(url);
     });
 
     // Handle back/forward
     window.addEventListener('popstate', function(e){
         const url = (e.state && e.state.url) || location.pathname;
         loadUrl(url, false);
+        setActiveSidebar(url);
     });
+
+    // Initial highlight on page load
+    setActiveSidebar(location.pathname);
 })();
 </script>
 {% endblock %}

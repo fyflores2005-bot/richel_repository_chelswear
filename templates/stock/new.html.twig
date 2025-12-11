@@ -3,9 +3,15 @@
 {% block title %}New Stock{% endblock %}
 
 {% block body %}
-    <h1>Create new Stock</h1>
+<div class="dashboard-container">
+    {% include 'dashboard/_sidebar.html.twig' %}
+    <main class="main-content" id="main-content">
+        {% include 'dashboard/topbar.html.twig' %}
+        <h1>Create new Stock</h1>
 
-    {{ include('stock/_form.html.twig') }}
+        {{ include('stock/_form.html.twig') }}
 
-    <a href="{{ path('app_stock_index') }}">back to list</a>
+        <a href="{{ path('app_stock_index') }}">back to list</a>
+    </main>
+</div>
 {% endblock %}
